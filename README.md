@@ -1,6 +1,6 @@
 # Uncertainty Quantification for Fraud Detection
 
-**Status: in progress (Dec 2026).**
+**Status: first results on the full dataset (Dec 2026).**
 
 ## Question
 
@@ -65,7 +65,43 @@ python run.py --data-dir fake_data --out-dir fake_results
 
 ## Results
 
-_To be added after running on the full dataset._
+Classifier: AUC-PR 0.919 on test_same (Jan–Jun 2020) and 0.875 on test_shift
+(Jun–Dec 2020); AUC-ROC 0.998 on both. The conformal results below are the
+mean ± sd over 50 random calibration / test_same splits with the same trained
+model (`python run.py --n-splits 50`; full output in `results/`). Coverage is the
+share of transactions whose true label is in the prediction set.
+
+| target | method | test set | coverage (all) | coverage (legit) | coverage (fraud) | review rate | empty sets |
+|---|---|---|---|---|---|---|---|
+| 90% | standard | test_same | 0.900 ± 0.001 | 0.905 ± 0.001 | 0.039 ± 0.004 | 0.00% ± 0.00% | 10.00% ± 0.10% |
+| 90% | standard | test_shift | 0.893 ± 0.001 | 0.897 ± 0.001 | 0.027 ± 0.001 | 0.00% ± 0.00% | 10.66% ± 0.06% |
+| 90% | class_conditional | test_same | 0.900 ± 0.001 | 0.900 ± 0.001 | 0.902 ± 0.012 | 0.00% ± 0.00% | 9.83% ± 0.11% |
+| 90% | class_conditional | test_shift | 0.891 ± 0.001 | 0.891 ± 0.001 | 0.874 ± 0.004 | 0.00% ± 0.00% | 10.74% ± 0.06% |
+| 95% | standard | test_same | 0.950 ± 0.001 | 0.955 ± 0.001 | 0.139 ± 0.008 | 0.00% ± 0.00% | 5.00% ± 0.05% |
+| 95% | standard | test_shift | 0.949 ± 0.000 | 0.952 ± 0.000 | 0.100 ± 0.000 | 0.00% ± 0.00% | 5.13% ± 0.03% |
+| 95% | class_conditional | test_same | 0.950 ± 0.001 | 0.950 ± 0.001 | 0.951 ± 0.011 | 0.00% ± 0.00% | 4.40% ± 0.13% |
+| 95% | class_conditional | test_shift | 0.946 ± 0.000 | 0.946 ± 0.000 | 0.932 ± 0.009 | 0.00% ± 0.00% | 4.69% ± 0.13% |
+| 99% | standard | test_same | 0.990 ± 0.000 | 0.993 ± 0.000 | 0.425 ± 0.011 | 0.00% ± 0.00% | 0.97% ± 0.03% |
+| 99% | standard | test_shift | 0.990 ± 0.000 | 0.993 ± 0.000 | 0.366 ± 0.003 | 0.00% ± 0.00% | 0.93% ± 0.02% |
+| 99% | class_conditional | test_same | 0.990 ± 0.000 | 0.990 ± 0.000 | 0.991 ± 0.004 | 4.14% ± 1.08% | 0.00% ± 0.00% |
+| 99% | class_conditional | test_shift | 0.989 ± 0.000 | 0.989 ± 0.000 | 0.988 ± 0.004 | 4.40% ± 1.17% | 0.00% ± 0.00% |
+
+- **Standard conformal hides poor fraud coverage.** It meets its overall target at
+  every level but covers only 3.9%, 13.9% and 42.5% of fraud at the 90%, 95% and
+  99% targets. Its threshold is set almost entirely by legitimate transactions,
+  which make up 99.4% of the calibration data.
+- **Class-conditional conformal fixes this.** Fraud coverage matches the target on
+  test_same (0.902, 0.951, 0.991). At the 99% target the cost is sending
+  4.1% ± 1.1% of transactions to human review, and that cost varies noticeably
+  from one calibration split to another.
+- **Under distribution shift the guarantee weakens slightly.** In the later period,
+  class-conditional fraud coverage falls 2.6 and 1.8 points short of the 90% and
+  95% targets but holds at 99% (0.988). Over the same period the fraud rate drops
+  from 0.60% to 0.39% and the classifier gets worse (AUC-PR 0.919 → 0.875).
+- **Only the 99% target is practical here.** The classifier is already right on
+  more than 99.8% of transactions, so at 90% and 95% both methods reach their
+  target partly by giving 5–10% of transactions an empty prediction set (neither
+  legit nor fraud), which is not useful in practice.
 
 ## Plan
 
@@ -73,7 +109,7 @@ _To be added after running on the full dataset._
 - [x] Feature engineering using only each card's earlier transactions
 - [x] Standard and class-conditional split conformal prediction, with tests
 - [x] Experiment runner, cross-checked against MAPIE
-- [ ] Results on the full dataset and a short write-up
+- [x] Results on the full dataset and a short write-up
 - [ ] Plot per-class coverage against target coverage for each method
 - [ ] Measure coverage month by month in the shift period
 - [ ] Compare the review rate against a plain probability-threshold rule
