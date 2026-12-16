@@ -26,6 +26,14 @@ Kaggle, "Credit Card Transactions Fraud Detection Dataset" (simulated with Spark
 Download `fraudTrain.csv` and `fraudTest.csv` into `data/`. The data isn't
 committed to this repo.
 
+Across both files there are 1,852,394 transactions, of which 9,651 are fraud
+(0.52%). `fraudTrain.csv` has 1,296,675 transactions (0.58% fraud) and
+`fraudTest.csv` has 555,719 (0.39% fraud).
+
+The hand-written standard conformal method agrees with MAPIE on at least
+99.9995% of transactions in every comparison in `results/metrics.json` (at most
+2 transactions differ out of 555,719).
+
 ## Method
 
 | split | period | used for |
