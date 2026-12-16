@@ -26,7 +26,7 @@ Kaggle, "Credit Card Transactions Fraud Detection Dataset" (simulated with Spark
 Download `fraudTrain.csv` and `fraudTest.csv` into `data/`. The data isn't
 committed to this repo.
 
-## Splits
+## Method
 
 | split | period | used for |
 |---|---|---|
@@ -35,10 +35,45 @@ committed to this repo.
 | test_same | same period, other half | checking the guarantee where it should hold |
 | test_shift | the `fraudTest.csv` period | checking the guarantee under shift |
 
+- **Classifier:** scikit-learn `HistGradientBoostingClassifier` on transaction
+  features plus per-card history features. History features use only earlier
+  transactions, so nothing leaks from the future.
+- **Conformal prediction:** written out in `src/cfd/conformal.py` (score =
+  1 − predicted probability of the true label). The standard method is
+  cross-checked against MAPIE's `SplitConformalClassifier`.
+- **Prediction sets:** `{legit}`, `{fraud}`, `{legit, fraud}` (uncertain, so
+  human review), or empty.
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python run.py --data-dir data --alphas 0.1 0.05 0.01 --n-splits 50
+pytest -q
+```
+
+Results go to `results/metrics.json` and `results/summary.md`. The calibration /
+test_same split is random, so `--n-splits 50` repeats it with 50 seeds (same trained
+model) and also reports the mean ± sd of each metric. A full run takes about 2 minutes on CPU.
+
+To check the pipeline without the real data:
+
+```bash
+python tests/make_fake_data.py fake_data
+python run.py --data-dir fake_data --out-dir fake_results
+```
+
+## Results
+
+_To be added after running on the full dataset._
+
 ## Plan
 
 - [x] Data loading and time-based splits
-- [ ] Feature engineering using only each card's earlier transactions
-- [ ] Standard and class-conditional split conformal prediction, with tests
-- [ ] Experiment runner, cross-checked against MAPIE
+- [x] Feature engineering using only each card's earlier transactions
+- [x] Standard and class-conditional split conformal prediction, with tests
+- [x] Experiment runner, cross-checked against MAPIE
 - [ ] Results on the full dataset and a short write-up
+- [ ] Plot per-class coverage against target coverage for each method
+- [ ] Measure coverage month by month in the shift period
+- [ ] Compare the review rate against a plain probability-threshold rule
