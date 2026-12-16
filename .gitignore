@@ -1,0 +1,6 @@
+data/
+fake_data/
+fake_results/
+__pycache__/
+*.pyc
+.venv/
