@@ -1,7 +1,5 @@
 # Uncertainty Quantification for Fraud Detection
 
-**Status: first results on the full dataset (Dec 2026).**
-
 ## Question
 
 Fraud models output a score, but a score alone doesn't say how much to trust a
@@ -110,14 +108,3 @@ share of transactions whose true label is in the prediction set.
   more than 99.8% of transactions, so at 90% and 95% both methods reach their
   target partly by giving 5–10% of transactions an empty prediction set (neither
   legit nor fraud), which is not useful in practice.
-
-## Plan
-
-- [x] Data loading and time-based splits
-- [x] Feature engineering using only each card's earlier transactions
-- [x] Standard and class-conditional split conformal prediction, with tests
-- [x] Experiment runner, cross-checked against MAPIE
-- [x] Results on the full dataset and a short write-up
-- [ ] Plot per-class coverage against target coverage for each method
-- [ ] Measure coverage month by month in the shift period
-- [ ] Compare the review rate against a plain probability-threshold rule
