@@ -7,7 +7,7 @@ given prediction. Conformal prediction turns a model's scores into *prediction
 sets* with a coverage guarantee: the true label lands in the set at least
 `1 - alpha` of the time.
 
-The catch is class imbalance. Only about 0.58% of transactions are fraud, so the
+The catch is class imbalance. Only 0.52% of these transactions are fraud, so the
 standard guarantee, which is an average over all transactions, can hold while
 coverage on fraud cases is poor. This project tests:
 
@@ -28,10 +28,6 @@ Across both files there are 1,852,394 transactions, of which 9,651 are fraud
 (0.52%). `fraudTrain.csv` has 1,296,675 transactions (0.58% fraud) and
 `fraudTest.csv` has 555,719 (0.39% fraud).
 
-The hand-written standard conformal method agrees with MAPIE on at least
-99.9995% of transactions in every comparison in `results/metrics.json` (at most
-2 transactions differ out of 555,719).
-
 ## Method
 
 | split | period | used for |
@@ -46,7 +42,9 @@ The hand-written standard conformal method agrees with MAPIE on at least
   transactions, so nothing leaks from the future.
 - **Conformal prediction:** written out in `src/cfd/conformal.py` (score =
   1 − predicted probability of the true label). The standard method is
-  cross-checked against MAPIE's `SplitConformalClassifier`.
+  cross-checked against MAPIE's `SplitConformalClassifier`: in every comparison, at
+  most 1 of the 185,477 test_same transactions or 2 of the 555,719 test_shift ones
+  gets a different set.
 - **Prediction sets:** each transaction gets one of these.
 
 | set | what it means here | does it cover the true label? |
@@ -77,7 +75,7 @@ python run.py --data-dir fake_data --out-dir fake_results
 ## Results
 
 Classifier: AUC-PR 0.919 on test_same (Jan–Jun 2020) and 0.875 on test_shift
-(Jun–Dec 2020); AUC-ROC 0.998 on both. The conformal results below are the
+(Jun–Dec 2020); AUC-ROC 0.998 and 0.997. The conformal results below are the
 mean ± sd over 50 random calibration / test_same splits with the same trained
 model (`python run.py --n-splits 50`; full output in `results/`). Coverage is the
 share of transactions whose true label is in the prediction set.
@@ -104,8 +102,8 @@ share of transactions whose true label is in the prediction set.
 - **Class-conditional conformal fixes this.** Fraud coverage matches the target on
   test_same (0.902, 0.951, 0.991).
 - **Under distribution shift the guarantee weakens slightly.** In the later period,
-  class-conditional fraud coverage falls 2.6 and 1.8 points short of the 90% and
-  95% targets but holds at 99% (0.988). Over the same period the fraud rate drops
+  class-conditional fraud coverage falls 2.6, 1.8 and 0.2 points short of the three
+  targets (0.874, 0.932, 0.988). Over the same period the fraud rate drops
   from 0.60% to 0.39% and the classifier gets worse (AUC-PR 0.919 → 0.875).
 - **At 90% and 95%, most of the misses are empty sets.** An empty set can't contain
   the true label, so it always counts as a miss. It never helps reach the target.
