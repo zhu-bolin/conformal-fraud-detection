@@ -1,0 +1,662 @@
+[
+  {
+    "target": 0.9,
+    "method": "class_conditional",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.8999348728961759,
+      "after": 0.8999232588601527,
+      "after_sd": 0.0010578169117432402,
+      "mean_change": -1.16140360231487e-05,
+      "largest_change": -4.8535573879293636e-05
+    },
+    "coverage_legit": {
+      "before": 0.8999189906571923,
+      "after": 0.8999134722165387,
+      "after_sd": 0.0010620936927280362,
+      "mean_change": -5.518440653420331e-06,
+      "largest_change": -3.252050146618224e-05
+    },
+    "coverage_fraud": {
+      "before": 0.9024752451647379,
+      "after": 0.9014803478599801,
+      "after_sd": 0.011415722485572771,
+      "mean_change": -0.000994897304757676,
+      "largest_change": -0.005272407732864637
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.09825699005428434,
+      "after": 0.09830689260701637,
+      "after_sd": 0.0010895472505196282,
+      "mean_change": 4.9902552732017936e-05,
+      "largest_change": 0.00025346355248043184
+    },
+    "legit_flagged": {
+      "before": 0.0018038497063412324,
+      "after": 0.001765324301412674,
+      "after_sd": 0.00017866492523535357,
+      "mean_change": -3.8525404928558296e-05,
+      "largest_change": -0.00020619339855556086
+    },
+    "fraud_flagged": {
+      "before": 0.9024752451647379,
+      "after": 0.9014803478599801,
+      "after_sd": 0.011415722485572771,
+      "mean_change": -0.000994897304757676,
+      "largest_change": -0.005272407732864637
+    }
+  },
+  {
+    "target": 0.9,
+    "method": "class_conditional",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.8905427743157962,
+      "after": 0.8905335970157578,
+      "after_sd": 0.0006220795509438775,
+      "mean_change": -9.177300038327729e-06,
+      "largest_change": -3.778888251082524e-05
+    },
+    "coverage_legit": {
+      "before": 0.8906075429843164,
+      "after": 0.8906010397887182,
+      "after_sd": 0.0006248879568766846,
+      "mean_change": -6.503195598062117e-06,
+      "largest_change": -3.432242121192974e-05
+    },
+    "coverage_fraud": {
+      "before": 0.8738275058275059,
+      "after": 0.8731282051282051,
+      "after_sd": 0.004170897963743808,
+      "mean_change": -0.0006993006993006956,
+      "largest_change": -0.002797202797202747
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.10742137663099516,
+      "after": 0.10746290841234508,
+      "after_sd": 0.0006440378776247795,
+      "mean_change": 4.1531781349927467e-05,
+      "largest_change": 0.00014035870646855741
+    },
+    "legit_flagged": {
+      "before": 0.0020328989439532923,
+      "after": 0.0020004190948274304,
+      "after_sd": 0.00016359988678956228,
+      "mean_change": -3.247984912586215e-05,
+      "largest_change": -0.00012283813907445085
+    },
+    "fraud_flagged": {
+      "before": 0.8738275058275059,
+      "after": 0.8731282051282051,
+      "after_sd": 0.004170897963743808,
+      "mean_change": -0.0006993006993006956,
+      "largest_change": -0.002797202797202747
+    }
+  },
+  {
+    "target": 0.9,
+    "method": "standard",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.8999393333598199,
+      "after": 0.8999333103240162,
+      "after_sd": 0.0009538546614557054,
+      "mean_change": -6.0230358037749455e-06,
+      "largest_change": -2.150560758718001e-05
+    },
+    "coverage_legit": {
+      "before": 0.9052659084240874,
+      "after": 0.9052598481358455,
+      "after_sd": 0.0009677091377407401,
+      "mean_change": -6.060288242044632e-06,
+      "largest_change": -2.1639518087868126e-05
+    },
+    "coverage_fraud": {
+      "before": 0.038813281883462836,
+      "after": 0.038813281883462836,
+      "after_sd": 0.0038773564837587477,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.10004044614147732,
+      "after": 0.10004646917728109,
+      "after_sd": 0.0009542666802704198,
+      "mean_change": 6.023035803772448e-06,
+      "largest_change": 2.150560758718001e-05
+    },
+    "legit_flagged": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.038813281883462836,
+      "after": 0.038813281883462836,
+      "after_sd": 0.0038773564837587477,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    }
+  },
+  {
+    "target": 0.9,
+    "method": "standard",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.8934186882219253,
+      "after": 0.8934120301807208,
+      "after_sd": 0.0005618511063316796,
+      "mean_change": -6.658041204274934e-06,
+      "largest_change": -3.418994131920705e-05
+    },
+    "coverage_legit": {
+      "before": 0.8967761491688553,
+      "after": 0.8967694653289352,
+      "after_sd": 0.0005611929428979757,
+      "mean_change": -6.683839920218481e-06,
+      "largest_change": -3.432242121192974e-05
+    },
+    "coverage_fraud": {
+      "before": 0.026937062937062935,
+      "after": 0.026937062937062935,
+      "after_sd": 0.000778337970562523,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.10657051495450039,
+      "after": 0.10657717299570466,
+      "after_sd": 0.0005618511063316772,
+      "mean_change": 6.658041204276877e-06,
+      "largest_change": 3.418994131926256e-05
+    },
+    "legit_flagged": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.026937062937062935,
+      "after": 0.026937062937062935,
+      "after_sd": 0.000778337970562523,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    }
+  },
+  {
+    "target": 0.95,
+    "method": "class_conditional",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9498876322608542,
+      "after": 0.9498781685589108,
+      "after_sd": 0.0006116581999603953,
+      "mean_change": -9.463701943288604e-06,
+      "largest_change": -3.7621665779807856e-05
+    },
+    "coverage_legit": {
+      "before": 0.9498790902167598,
+      "after": 0.9498745463823276,
+      "after_sd": 0.0006035017241528402,
+      "mean_change": -4.543834431931515e-06,
+      "largest_change": -2.7018702345782408e-05
+    },
+    "coverage_fraud": {
+      "before": 0.9512711561574873,
+      "after": 0.950466989284364,
+      "after_sd": 0.011336570938977646,
+      "mean_change": -0.0008041668731231288,
+      "largest_change": -0.004401408450704247
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.04395497374432762,
+      "after": 0.044095127632170356,
+      "after_sd": 0.001342932448863485,
+      "mean_change": 0.00014015388784274608,
+      "largest_change": 0.000619378467172936
+    },
+    "legit_flagged": {
+      "before": 0.006140392525136155,
+      "after": 0.006008892462084142,
+      "after_sd": 0.00105957012496023,
+      "mean_change": -0.00013150006305201283,
+      "largest_change": -0.0006112072695802686
+    },
+    "fraud_flagged": {
+      "before": 0.9512711561574873,
+      "after": 0.950466989284364,
+      "after_sd": 0.011336570938977646,
+      "mean_change": -0.0008041668731231288,
+      "largest_change": -0.004401408450704247
+    }
+  },
+  {
+    "target": 0.95,
+    "method": "class_conditional",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9463291339687863,
+      "after": 0.9463189489652143,
+      "after_sd": 0.0003761834525396538,
+      "mean_change": -1.0185003571949736e-05,
+      "largest_change": -2.6992058936303742e-05
+    },
+    "coverage_legit": {
+      "before": 0.9463837535722415,
+      "after": 0.9463779729539322,
+      "after_sd": 0.0003721531735255913,
+      "mean_change": -5.7806183093922495e-06,
+      "largest_change": -1.9870875438532387e-05
+    },
+    "coverage_fraud": {
+      "before": 0.9322331002331002,
+      "after": 0.931086247086247,
+      "after_sd": 0.009400612965959178,
+      "mean_change": -0.0011468531468531462,
+      "largest_change": -0.004662004662004726
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.046932568438365435,
+      "after": 0.04708836660254552,
+      "after_sd": 0.0013086852635406055,
+      "mean_change": 0.0001557981641800982,
+      "largest_change": 0.0006586062380447635
+    },
+    "legit_flagged": {
+      "before": 0.006716644929133232,
+      "after": 0.006570467543634637,
+      "after_sd": 0.001165575794508122,
+      "mean_change": -0.00014617738549859636,
+      "largest_change": -0.0006539324462492817
+    },
+    "fraud_flagged": {
+      "before": 0.9322331002331002,
+      "after": 0.931086247086247,
+      "after_sd": 0.009400612965959178,
+      "mean_change": -0.0011468531468531462,
+      "largest_change": -0.004662004662004726
+    }
+  },
+  {
+    "target": 0.95,
+    "method": "standard",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9499242231647641,
+      "after": 0.9499187347568249,
+      "after_sd": 0.0005445105712023677,
+      "mean_change": -5.48840793911598e-06,
+      "largest_change": -2.6975700289200155e-05
+    },
+    "coverage_legit": {
+      "before": 0.9549431847243706,
+      "after": 0.9549376625016086,
+      "after_sd": 0.0005492071709913231,
+      "mean_change": -5.522222761897844e-06,
+      "largest_change": -2.7140282693127737e-05
+    },
+    "coverage_fraud": {
+      "before": 0.13855092205073588,
+      "after": 0.13855092205073588,
+      "after_sd": 0.007669651070774168,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.0500155388891241,
+      "after": 0.05002102729706322,
+      "after_sd": 0.0005426254829094154,
+      "mean_change": 5.488407939113482e-06,
+      "largest_change": 2.6975700289186277e-05
+    },
+    "legit_flagged": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.13855092205073588,
+      "after": 0.13855092205073588,
+      "after_sd": 0.007669651070774168,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    }
+  },
+  {
+    "target": 0.95,
+    "method": "standard",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9486200039948247,
+      "after": 0.948614353657154,
+      "after_sd": 0.00027671098768318215,
+      "mean_change": -5.650337670650707e-06,
+      "largest_change": -3.418994131920705e-05
+    },
+    "coverage_legit": {
+      "before": 0.9519099162894213,
+      "after": 0.9519042440577051,
+      "after_sd": 0.000276615507073849,
+      "mean_change": -5.672231716078446e-06,
+      "largest_change": -3.4322421212040766e-05
+    },
+    "coverage_fraud": {
+      "before": 0.09957109557109557,
+      "after": 0.09957109557109557,
+      "after_sd": 0.0003535453730266273,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.05132583194024317,
+      "after": 0.05133148227791384,
+      "after_sd": 0.00027704182745054526,
+      "mean_change": 5.650337670657507e-06,
+      "largest_change": 3.41899413192695e-05
+    },
+    "legit_flagged": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.09957109557109557,
+      "after": 0.09957109557109557,
+      "after_sd": 0.0003535453730266273,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    }
+  },
+  {
+    "target": 0.99,
+    "method": "class_conditional",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9899455654893076,
+      "after": 0.9899350255842735,
+      "after_sd": 0.00032464586605913086,
+      "mean_change": -1.0539905034052665e-05,
+      "largest_change": -5.3823051336387984e-05
+    },
+    "coverage_legit": {
+      "before": 0.9899382508088016,
+      "after": 0.9899313244880413,
+      "after_sd": 0.0003211155659006604,
+      "mean_change": -6.926320760143323e-06,
+      "largest_change": -4.874323687587001e-05
+    },
+    "coverage_fraud": {
+      "before": 0.991122398345922,
+      "after": 0.990529428254457,
+      "after_sd": 0.004105795670579001,
+      "mean_change": -0.0005929700914650638,
+      "largest_change": -0.005097706032285543
+    },
+    "review_rate": {
+      "before": 0.04137252920978923,
+      "after": 0.03780090669983072,
+      "after_sd": 0.009833610562753834,
+      "mean_change": -0.003571622509958517,
+      "largest_change": -0.019832221983222195
+    },
+    "empty_set_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "legit_flagged": {
+      "before": 0.010061749191198567,
+      "after": 0.010068675511958716,
+      "after_sd": 0.0003211155659006752,
+      "mean_change": 6.926320760147105e-06,
+      "largest_change": 4.874323687588389e-05
+    },
+    "fraud_flagged": {
+      "before": 0.9686024052633416,
+      "after": 0.9686024052633416,
+      "after_sd": 0.004393045243435205,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    }
+  },
+  {
+    "target": 0.99,
+    "method": "class_conditional",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9888254675474475,
+      "after": 0.9888131591685725,
+      "after_sd": 0.00020396557239723016,
+      "mean_change": -1.2308378874934523e-05,
+      "largest_change": -3.4189941319318073e-05
+    },
+    "coverage_legit": {
+      "before": 0.9888297499521292,
+      "after": 0.9888225964369713,
+      "after_sd": 0.00020121865254751477,
+      "mean_change": -7.15351515787388e-06,
+      "largest_change": -3.2515977990366096e-05
+    },
+    "coverage_fraud": {
+      "before": 0.9877202797202799,
+      "after": 0.9863776223776222,
+      "after_sd": 0.003980756792072756,
+      "mean_change": -0.0013426573426573519,
+      "largest_change": -0.006526806526806483
+    },
+    "review_rate": {
+      "before": 0.04402480390269183,
+      "after": 0.040163319951270336,
+      "after_sd": 0.010626071215718794,
+      "mean_change": -0.003861483951421492,
+      "largest_change": -0.02239801050530934
+    },
+    "empty_set_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "legit_flagged": {
+      "before": 0.011170250047870747,
+      "after": 0.011177403563028609,
+      "after_sd": 0.00020121865254751553,
+      "mean_change": 7.153515157865137e-06,
+      "largest_change": 3.251597799029497e-05
+    },
+    "fraud_flagged": {
+      "before": 0.9528111888111889,
+      "after": 0.9528298368298368,
+      "after_sd": 0.0006771625431886714,
+      "mean_change": 1.8648018648019793e-05,
+      "largest_change": 0.0004662004662004948
+    }
+  },
+  {
+    "target": 0.99,
+    "method": "standard",
+    "test_set": "test_same",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9899837001859801,
+      "after": 0.9899778983514546,
+      "after_sd": 0.0003290808554125578,
+      "mean_change": -5.80183452550731e-06,
+      "largest_change": -4.297586368062767e-05
+    },
+    "coverage_legit": {
+      "before": 0.9934811322327087,
+      "after": 0.9934754026509428,
+      "after_sd": 0.0002871926706578919,
+      "mean_change": -5.729581765869795e-06,
+      "largest_change": -4.3242308274349384e-05
+    },
+    "coverage_fraud": {
+      "before": 0.42455694777214115,
+      "after": 0.4245393110878378,
+      "after_sd": 0.010967135427770601,
+      "mean_change": -1.7636684303350413e-05,
+      "largest_change": -0.0008818342151675207
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.009728672555138568,
+      "after": 0.009734582045617175,
+      "after_sd": 0.0003223472340899932,
+      "mean_change": 5.909490478608233e-06,
+      "largest_change": 4.297586368056175e-05
+    },
+    "legit_flagged": {
+      "before": 3.138406884704923e-06,
+      "after": 3.138406884704923e-06,
+      "after_sd": 2.697790389322343e-06,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.42455694777214115,
+      "after": 0.4245393110878378,
+      "after_sd": 0.010967135427770601,
+      "mean_change": -1.7636684303350413e-05,
+      "largest_change": -0.0008818342151675207
+    }
+  },
+  {
+    "target": 0.99,
+    "method": "standard",
+    "test_set": "test_shift",
+    "n_splits": 50,
+    "coverage_overall": {
+      "before": 0.9904787131625876,
+      "after": 0.9904735666766836,
+      "after_sd": 0.00018247771549705557,
+      "mean_change": -5.1464859038530265e-06,
+      "largest_change": -2.519258834055016e-05
+    },
+    "coverage_legit": {
+      "before": 0.9928966678348332,
+      "after": 0.9928920433401858,
+      "after_sd": 0.00017226506020209882,
+      "mean_change": -4.624494647522681e-06,
+      "largest_change": -2.5290205103556396e-05
+    },
+    "coverage_fraud": {
+      "before": 0.3664615384615384,
+      "after": 0.3663216783216783,
+      "after_sd": 0.002876259413357592,
+      "mean_change": -0.00013986013986013956,
+      "largest_change": -0.0013986013986013734
+    },
+    "review_rate": {
+      "before": 0.0,
+      "after": 0.0,
+      "after_sd": 0.0,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "empty_set_rate": {
+      "before": 0.009273031874022663,
+      "after": 0.009278430285809915,
+      "after_sd": 0.00018656812356019476,
+      "mean_change": 5.398411787252144e-06,
+      "largest_change": 2.8791529532012222e-05
+    },
+    "legit_flagged": {
+      "before": 5.961262631554228e-06,
+      "after": 5.961262631554228e-06,
+      "after_sd": 8.362207218660481e-07,
+      "mean_change": 0.0,
+      "largest_change": 0.0
+    },
+    "fraud_flagged": {
+      "before": 0.3664615384615384,
+      "after": 0.3663216783216783,
+      "after_sd": 0.002876259413357592,
+      "mean_change": -0.00013986013986013956,
+      "largest_change": -0.0013986013986013734
+    }
+  }
+]

@@ -2,7 +2,8 @@
 
     python run.py --data-dir data --alphas 0.1 0.05 0.01 --n-splits 50
 
-Writes results/metrics.json and results/summary.md.
+Writes metrics.json and summary.md to results/corrected. The files directly in
+results/ are the original run, from before the quantile was corrected.
 
 The calibration / test_same split is random. With --n-splits N the experiment is
 repeated over split seeds seed..seed+N-1 (same trained model) and the summary
@@ -26,7 +27,11 @@ from cfd.features import CATEGORICAL, FEATURES, build_features  # noqa: E402
 from cfd.splits import make_splits  # noqa: E402
 
 TEST_SETS = ["test_same", "test_shift"]
-REPEATED_METRICS = ["coverage_overall", "coverage_legit", "coverage_fraud", "review_rate", "empty_set_rate"]
+REPEATED_METRICS = ["coverage_overall", "coverage_legit", "coverage_fraud", "review_rate", "empty_set_rate",
+                    "legit_flagged", "fraud_flagged"]
+
+
+MAPIE_TOLERANCE = 1e-8  # MAPIE also includes scores up to this far above the threshold
 
 
 def train_model(X, y, seed):
@@ -41,20 +46,30 @@ def train_model(X, y, seed):
     return model.fit(X, y)
 
 
-def mapie_check(model, cal, test, alpha):
-    """Cross-check the hand-written standard method against MAPIE's split conformal (LAC score)."""
+def mapie_check(model, cal, test, alpha, class_conditional):
+    """The same prediction sets from MAPIE's split conformal (LAC score).
+
+    MAPIE has no class-conditional option for this, so that method is checked by
+    running MAPIE once per class on that class's calibration rows and keeping only
+    that class's column.
+    """
     try:
         from mapie.classification import SplitConformalClassifier
     except ImportError:
         return None
     import warnings
-    mapie = SplitConformalClassifier(estimator=model, confidence_level=1 - alpha,
-                                     conformity_score="lac", prefit=True)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)  # MAPIE passes arrays without column names
-        mapie.conformalize(cal[FEATURES], cal["is_fraud"])
-        _, sets = mapie.predict_set(test[FEATURES])
-    return sets[:, :, 0]
+
+    def sets_from(rows):
+        mapie = SplitConformalClassifier(estimator=model, confidence_level=1 - alpha,
+                                         conformity_score="lac", prefit=True)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)  # MAPIE passes arrays without column names
+            mapie.conformalize(rows[FEATURES], rows["is_fraud"])
+            return mapie.predict_set(test[FEATURES])[1][:, :, 0]
+
+    if not class_conditional:
+        return sets_from(cal)
+    return np.column_stack([sets_from(cal[cal["is_fraud"] == k])[:, k] for k in (0, 1)])
 
 
 def conformal_rows(p, y, alphas, model=None, splits=None):
@@ -68,10 +83,11 @@ def conformal_rows(p, y, alphas, model=None, splits=None):
             for k in TEST_SETS:
                 sets = predict_sets(p[k], q)
                 row[k] = set_metrics(sets, y[k])
-                if method == "standard" and model is not None:
-                    m = mapie_check(model, splits["calibration"], splits[k], alpha)
+                if model is not None:
+                    m = mapie_check(model, splits["calibration"], splits[k], alpha, cc)
                     if m is not None:
-                        row[k]["mapie_agreement"] = float((m == sets).all(axis=1).mean())
+                        ours = predict_sets(p[k], q + MAPIE_TOLERANCE)
+                        row[k]["mapie_agreement"] = float((m == ours).all(axis=1).mean())
             rows.append(row)
     return rows
 
@@ -94,7 +110,7 @@ def summarize_runs(runs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data")
-    ap.add_argument("--out-dir", default="results")
+    ap.add_argument("--out-dir", default="results/corrected")
     ap.add_argument("--alphas", type=float, nargs="+", default=[0.1, 0.05, 0.01])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-splits", type=int, default=1,
@@ -136,7 +152,7 @@ def main():
         results["repeated"] = summarize_runs(runs)
 
     out = Path(args.out_dir)
-    out.mkdir(exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     (out / "metrics.json").write_text(json.dumps(results, indent=2))
     (out / "summary.md").write_text(summary_table(results), encoding="utf-8")
     print(summary_table(results))
@@ -165,14 +181,15 @@ def summary_table(results):
     if "repeated" in results:
         n = results["repeated"][0]["n_splits"]
         lines += ["", f"## Conformal prediction, mean ± sd over {n} random calibration / test_same splits", "",
-                  "| target | method | test set | coverage (all) | coverage (legit) | coverage (fraud) | review rate | empty sets |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  "| target | method | test set | coverage (all) | coverage (legit) | coverage (fraud) | review rate | empty sets | fraud flagged | legit flagged |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
         for r in results["repeated"]:
             for k in TEST_SETS:
                 m = r[k]
                 lines.append(f"| {r['target_coverage']:.0%} | {r['method']} | {k} | {_mean_sd(m['coverage_overall'])} | "
                              f"{_mean_sd(m['coverage_legit'])} | {_mean_sd(m['coverage_fraud'])} | "
-                             f"{_mean_sd(m['review_rate'], pct=True)} | {_mean_sd(m['empty_set_rate'], pct=True)} |")
+                             f"{_mean_sd(m['review_rate'], pct=True)} | {_mean_sd(m['empty_set_rate'], pct=True)} | "
+                             f"{_mean_sd(m['fraud_flagged'])} | {_mean_sd(m['legit_flagged'], pct=True)} |")
     return "\n".join(lines) + "\n"
 
 

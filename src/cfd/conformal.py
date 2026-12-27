@@ -21,24 +21,30 @@ import numpy as np
 
 
 def conformal_quantile(scores: np.ndarray, alpha: float) -> float:
-    """The ceil((n+1)(1-alpha))/n empirical quantile used by split conformal."""
+    """The k-th smallest calibration score, with k = ceil((n + 1)(1 - alpha)).
+
+    If the new score is exchangeable with the n calibration scores, it's no larger
+    than the k-th smallest of them with probability at least k / (n + 1), which is
+    at least 1 - alpha. That's the guarantee, so the rank has to be exactly k.
+    """
     n = len(scores)
     if n == 0:
         raise ValueError("no calibration scores")
-    level = np.ceil((n + 1) * (1 - alpha)) / n
-    if level > 1:  # too few points for this alpha: every label is included
+    k = int(np.ceil((n + 1) * (1 - alpha)))
+    if k > n:  # too few points for this alpha: every label is included
         return np.inf
-    return float(np.quantile(scores, level, method="higher"))
+    return float(np.partition(scores, k - 1)[k - 1])
 
 
-def calibrate(p_fraud: np.ndarray, y: np.ndarray, alpha: float, class_conditional: bool) -> np.ndarray:
+def calibrate(p_fraud: np.ndarray, y: np.ndarray, alpha: float, class_conditional: bool,
+              quantile=conformal_quantile) -> np.ndarray:
     """Return thresholds [q_for_label_0, q_for_label_1]."""
     p_true = np.where(y == 1, p_fraud, 1 - p_fraud)
     scores = 1 - p_true
     if not class_conditional:
-        q = conformal_quantile(scores, alpha)
+        q = quantile(scores, alpha)
         return np.array([q, q])
-    return np.array([conformal_quantile(scores[y == k], alpha) for k in (0, 1)])
+    return np.array([quantile(scores[y == k], alpha) for k in (0, 1)])
 
 
 def predict_sets(p_fraud: np.ndarray, thresholds: np.ndarray) -> np.ndarray:
