@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Python the README promises, with whatever pip picks today
+          - python-version: "3.10"
+            requirements: requirements.txt
+          - python-version: "3.13"
+            requirements: requirements-lock.txt
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r ${{ matrix.requirements }}
+      - run: pytest -q
+      # The Kaggle files aren't in the repo, so the whole pipeline runs on small made-up ones
+      - name: Run the pipeline end to end
+        run: |
+          python tests/make_fake_data.py fake_data
+          python run.py --data-dir fake_data --out-dir fake_results --n-splits 3
+          python scripts/compare_quantiles.py --data-dir fake_data --out-dir fake_results --n-splits 3
