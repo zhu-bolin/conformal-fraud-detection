@@ -46,10 +46,11 @@ Across both files there are 1,852,394 transactions, of which 9,651 are fraud
   features plus per-card history features. History features use only earlier
   transactions, so nothing leaks from the future.
 - **Conformal prediction:** written out in `src/cfd/conformal.py` (score =
-  1 − predicted probability of the true label). The standard method is
-  cross-checked against MAPIE's `SplitConformalClassifier`: in every comparison, at
-  most 1 of the 185,477 test_same transactions or 2 of the 555,719 test_shift ones
-  gets a different set.
+  1 − predicted probability of the true label). The threshold is the k-th smallest
+  calibration score, with k = ⌈(n + 1)(1 − alpha)⌉. Both methods are checked against
+  MAPIE's `SplitConformalClassifier`, the class-conditional one by running MAPIE once
+  per class. The thresholds are identical. MAPIE also includes scores up to 1e-8 above
+  the threshold, and the check allows for that.
 - **Prediction sets:** each transaction gets one of these.
 
 | set | what it means here | does it cover the true label? |
@@ -68,9 +69,12 @@ python run.py --data-dir data --alphas 0.1 0.05 0.01 --n-splits 50
 pytest -q
 ```
 
-Results go to `results/metrics.json` and `results/summary.md`. The calibration /
-test_same split is random, so `--n-splits 50` repeats it with 50 seeds (same trained
-model) and also reports the mean ± sd of each metric. A full run takes about 2 minutes on CPU.
+Results go to `metrics.json` and `summary.md` in `results/corrected/`. The files directly
+in `results/` are the original run and stay as they are. The calibration / test_same split
+is random, so `--n-splits 50` repeats it with 50 seeds (same trained model) and also
+reports the mean ± sd of each metric. A full run takes about 2 minutes on CPU.
+
+`requirements.txt` has minimum versions. `requirements-lock.txt` has exact ones, for Python 3.13.
 
 To check the pipeline without the real data:
 
@@ -80,6 +84,11 @@ python run.py --data-dir fake_data --out-dir fake_results
 ```
 
 ## Results
+
+**These numbers are from the original run (December 2026), before the correction described
+below.** It hardly touches the standard rows. The class-conditional rows are slightly
+high: fraud coverage by about 0.1 points, and the 99% review rate by an amount only a
+rerun can show.
 
 Classifier: AUC-PR 0.919 on test_same (Jan–Jun 2020) and 0.875 on test_shift
 (Jun–Dec 2020); AUC-ROC 0.998 and 0.997. The conformal results below are the
@@ -131,11 +140,38 @@ share of transactions whose true label is in the prediction set.
   review about 4% of transactions and check the `{fraud}` answers before anything
   is blocked.
 
+## Correction (December 2026)
+
+The original run used a threshold one rank too high: the (k + 1)-th smallest calibration
+score instead of the k-th. `np.quantile` with `method="higher"` rounded up a second time.
+
+The guarantee still held, because a higher threshold only makes the sets larger. But they
+were larger than they needed to be. On average the extra rank adds 1 / (n + 1) to the
+coverage:
+
+| method | calibration scores behind the threshold | extra coverage |
+|---|---:|---:|
+| standard | about 185,000 | 0.0005 points |
+| class_conditional, legit | about 184,000 | 0.0005 points |
+| class_conditional, fraud | about 1,100 | 0.09 points |
+
+Only the fraud threshold moves enough to matter. At the 99% target it also decides which
+transactions are too unclear to answer, so correcting it sends fewer of them to review. To
+measure that on the real files, with the same model and the same 50 splits:
+
+```bash
+python scripts/compare_quantiles.py --data-dir data --n-splits 50
+```
+
+`tests/test_quantile.py` checks the threshold against the definition for every calibration
+size up to 500, with repeated scores, at the smallest sizes that work, and against MAPIE.
+
 ## Limits
 
 - **Coverage isn't detection.** Coverage asks whether the true label is in the set. A
   `{legit, fraud}` set covers a fraud without catching it, and coverage says nothing
-  about false alarms.
+  about false alarms. A new run reports flagged fraud and false alarms in their own
+  columns, next to coverage, review rate and empty sets.
 - **The data is simulated.** Real fraud changes and hides, so real coverage and
   review rates would differ.
 - **There are few fraud cases.** The first test_same split has 1,115, and the
@@ -144,5 +180,3 @@ share of transactions whose true label is in the prediction set.
 - **The ± covers one source of variation.** It comes from 50 random calibration /
   test_same splits with one trained model. test_shift is the same data every time, so
   there it only shows the effect of the calibration split.
-- **Only the standard method has an outside check.** The class-conditional method has
-  a test in `tests/test_conformal.py` but no comparison with a library.
