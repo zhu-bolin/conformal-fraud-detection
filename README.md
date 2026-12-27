@@ -47,8 +47,13 @@ The hand-written standard conformal method agrees with MAPIE on at least
 - **Conformal prediction:** written out in `src/cfd/conformal.py` (score =
   1 − predicted probability of the true label). The standard method is
   cross-checked against MAPIE's `SplitConformalClassifier`.
-- **Prediction sets:** `{legit}`, `{fraud}`, `{legit, fraud}` (uncertain, so
-  human review), or empty.
+- **Prediction sets:** each transaction gets one of these.
+
+| set | what it means here | does it cover the true label? |
+|---|---|---|
+| `{legit}` or `{fraud}` | one answer | only when it's right |
+| `{legit, fraud}` | can't tell, so a person should look | always |
+| empty | neither label fits at this threshold | never |
 
 ## Run
 
@@ -104,7 +109,10 @@ share of transactions whose true label is in the prediction set.
   class-conditional fraud coverage falls 2.6 and 1.8 points short of the 90% and
   95% targets but holds at 99% (0.988). Over the same period the fraud rate drops
   from 0.60% to 0.39% and the classifier gets worse (AUC-PR 0.919 → 0.875).
-- **Only the 99% target is practical here.** The classifier is already right on
-  more than 99.8% of transactions, so at 90% and 95% both methods reach their
-  target partly by giving 5–10% of transactions an empty prediction set (neither
-  legit nor fraud), which is not useful in practice.
+- **At 90% and 95%, most of the misses are empty sets.** An empty set can't contain
+  the true label, so it always counts as a miss. It never helps reach the target.
+  The classifier separates the two classes well, so a 90% target sets a very strict
+  threshold, and the least certain 10% of transactions match neither label. Empty
+  sets are 87% to 100% of the misses at these two targets.
+- **Only the 99% target is practical here.** With class-conditional thresholds it's
+  the only setting that leaves no empty sets.
