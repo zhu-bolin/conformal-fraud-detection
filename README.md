@@ -1,5 +1,10 @@
 # Uncertainty Quantification for Fraud Detection
 
+A 95% guarantee can hold across all card transactions and still miss most of the
+fraud. In this test on simulated data, the standard method covered 95.0% of
+transactions but only 13.9% of the fraud. Giving fraud its own threshold raised that
+to 95.1%.
+
 ## Question
 
 Fraud models output a score, but a score alone doesn't say how much to trust a
@@ -55,6 +60,8 @@ Across both files there are 1,852,394 transactions, of which 9,651 are fraud
 
 ## Run
 
+Needs Python 3.10 or newer.
+
 ```bash
 pip install -r requirements.txt
 python run.py --data-dir data --alphas 0.1 0.05 0.01 --n-splits 50
@@ -101,10 +108,6 @@ share of transactions whose true label is in the prediction set.
   which make up 99.4% of the calibration data.
 - **Class-conditional conformal fixes this.** Fraud coverage matches the target on
   test_same (0.902, 0.951, 0.991).
-- **Under distribution shift the guarantee weakens slightly.** In the later period,
-  class-conditional fraud coverage falls 2.6, 1.8 and 0.2 points short of the three
-  targets (0.874, 0.932, 0.988). Over the same period the fraud rate drops
-  from 0.60% to 0.39% and the classifier gets worse (AUC-PR 0.919 → 0.875).
 - **At 90% and 95%, most of the misses are empty sets.** An empty set can't contain
   the true label, so it always counts as a miss. It never helps reach the target.
   The classifier separates the two classes well, so a 90% target sets a very strict
@@ -117,8 +120,29 @@ share of transactions whose true label is in the prediction set.
   transactions come out as `{fraud}`. Fraud is so rare that these outnumber the real
   cases. In the first split, 1,847 of the 2,919 `{fraud}` answers on test_same were
   legitimate, and 6,164 of 8,208 on test_shift.
+- **Under distribution shift the guarantee weakens slightly.** It assumes the new
+  data looks like the calibration data. In the later period,
+  class-conditional fraud coverage falls 2.6, 1.8 and 0.2 points short of the three
+  targets (0.874, 0.932, 0.988). Over the same period the fraud rate drops
+  from 0.60% to 0.39% and the classifier gets worse (AUC-PR 0.919 → 0.875).
 - **Of these three targets, only 99% with a separate fraud threshold is practical
   here.** It's the one setting that never leaves a transaction without an answer.
   That holds for this classifier on this simulated data, and only if someone can
   review about 4% of transactions and check the `{fraud}` answers before anything
   is blocked.
+
+## Limits
+
+- **Coverage isn't detection.** Coverage asks whether the true label is in the set. A
+  `{legit, fraud}` set covers a fraud without catching it, and coverage says nothing
+  about false alarms.
+- **The data is simulated.** Real fraud changes and hides, so real coverage and
+  review rates would differ.
+- **There are few fraud cases.** The first test_same split has 1,115, and the
+  calibration half is about the same size. That's why the fraud threshold, and the
+  review rate with it, moves between splits.
+- **The ± covers one source of variation.** It comes from 50 random calibration /
+  test_same splits with one trained model. test_shift is the same data every time, so
+  there it only shows the effect of the calibration split.
+- **Only the standard method has an outside check.** The class-conditional method has
+  a test in `tests/test_conformal.py` but no comparison with a library.
