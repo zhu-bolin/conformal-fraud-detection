@@ -102,9 +102,7 @@ share of transactions whose true label is in the prediction set.
   99% targets. Its threshold is set almost entirely by legitimate transactions,
   which make up 99.4% of the calibration data.
 - **Class-conditional conformal fixes this.** Fraud coverage matches the target on
-  test_same (0.902, 0.951, 0.991). At the 99% target the cost is sending
-  4.1% ± 1.1% of transactions to human review, and that cost varies noticeably
-  from one calibration split to another.
+  test_same (0.902, 0.951, 0.991).
 - **Under distribution shift the guarantee weakens slightly.** In the later period,
   class-conditional fraud coverage falls 2.6 and 1.8 points short of the 90% and
   95% targets but holds at 99% (0.988). Over the same period the fraud rate drops
@@ -114,5 +112,15 @@ share of transactions whose true label is in the prediction set.
   The classifier separates the two classes well, so a 90% target sets a very strict
   threshold, and the least certain 10% of transactions match neither label. Empty
   sets are 87% to 100% of the misses at these two targets.
-- **Only the 99% target is practical here.** With class-conditional thresholds it's
-  the only setting that leaves no empty sets.
+- **At 99% every transaction gets an answer, at a cost.** With class-conditional
+  thresholds there are no empty sets, but 4.1% ± 1.1% of transactions go to human
+  review. That share moves a lot between calibration splits: it was 1.5% in the
+  first one. Every miss is now a wrong single label, so about 1% of legitimate
+  transactions come out as `{fraud}`. Fraud is so rare that these outnumber the real
+  cases. In the first split, 1,847 of the 2,919 `{fraud}` answers on test_same were
+  legitimate, and 6,164 of 8,208 on test_shift.
+- **Of these three targets, only 99% with a separate fraud threshold is practical
+  here.** It's the one setting that never leaves a transaction without an answer.
+  That holds for this classifier on this simulated data, and only if someone can
+  review about 4% of transactions and check the `{fraud}` answers before anything
+  is blocked.
